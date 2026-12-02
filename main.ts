@@ -1,8 +1,11 @@
 // Mossbell Garden — the hand-in program (Node 22, standard library
-// only). It copies game/ and screenshots/ from beside this file to
-// /output and writes /output/dossier.json, the summary the judge reads,
-// with the vendored make.fun library. Outside the grader's container,
-// MAKEFUN_OUTPUT_DIR stands in for /output:
+// only). Mossbell Garden is a 30-day gardening game: 4 beds x 6 plots,
+// 4 crops, 3 seasons, with soil moisture + fertility carrying between
+// days. This file is only the hand-in contract: it copies game/ and
+// screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads, with the vendored
+// make.fun library. It contains no game logic of its own. Outside the
+// grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -23,6 +26,12 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+// Robustness guard: game/ must be a real, non-empty directory before
+// we copy it. An empty listing warns and lets buildDossier refuse the
+// entry with its own message, instead of silently handing in nothing.
+if (readdirSync(join(here, 'game'), { withFileTypes: true }).length === 0) {
+  console.warn('main.ts: warning: game/ is empty; buildDossier will refuse this entry');
+}
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
