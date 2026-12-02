@@ -1,0 +1,25 @@
+/* Mossbell Garden — page shell. The game itself is drawn on the canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #1d2f18; }
+body {
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+main { padding: 12px; }
+canvas {
+  display: block;
+  width: 1280px;
+  height: 720px;
+  max-width: calc(100vw - 24px);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  cursor: crosshair;
+}
+.hint {
+  color: #b9d6a0;
+  font-size: 13px;
+  text-align: center;
+  margin: 10px 0 0;
+}
